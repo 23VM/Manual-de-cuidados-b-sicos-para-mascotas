@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huellitas al Día – Manual de cuidados básicos para mascotas</title>
+<meta name="description" content="Manual sencillo con los cuidados básicos para perros y gatos: alimentación, higiene, salud, vacunación y tenencia responsable en Ecuador.">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐾%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --verde:#0f766e; --verde-osc:#0b4f4a; --verde-cla:#ccfbf1;
+  --terra:#c2410c; --terra-cla:#ffedd5;
+  --crema:#fffaf3; --tinta:#1f2937; --gris:#4b5563; --borde:#e5e7eb; --blanco:#fff;
+  --sombra:0 6px 20px rgba(15,118,110,.12);
+  --radio:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--tinta);background:var(--crema);line-height:1.65;font-size:1.02rem}
+img,svg{max-width:100%;display:block}
+a{color:var(--verde-osc)}
+.contenedor{width:min(1100px,92%);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--terra);outline-offset:2px;border-radius:6px}
+
+/* Cabecera y menú */
+header{position:sticky;top:0;z-index:50;background:rgba(255,250,243,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--borde)}
+.barra{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+.marca{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:1.15rem;color:var(--verde-osc);text-decoration:none}
+.marca span{font-size:1.5rem}
+.hamb{background:var(--verde);color:#fff;border:0;border-radius:12px;width:46px;height:46px;font-size:1.5rem;cursor:pointer}
+nav ul{list-style:none;display:none;position:absolute;left:0;right:0;top:64px;background:var(--crema);border-bottom:1px solid var(--borde);padding:.5rem 4%;box-shadow:var(--sombra)}
+nav ul.abierto{display:block}
+nav a{display:block;padding:.8rem .5rem;text-decoration:none;color:var(--tinta);font-weight:600;border-radius:10px}
+nav a:hover,nav a.activo{background:var(--verde-cla);color:var(--verde-osc)}
+@media(min-width:800px){
+  .hamb{display:none}
+  nav ul{display:flex;position:static;border:0;box-shadow:none;padding:0;background:transparent;gap:.25rem}
+  nav a{padding:.5rem .9rem}
+}
+
+/* Portada */
+.hero{background:linear-gradient(160deg,var(--verde-cla),var(--terra-cla));padding:3rem 0 3.5rem;overflow:hidden}
+.hero .contenedor{display:grid;gap:2rem;align-items:center}
+.etiqueta{display:inline-block;background:var(--terra);color:#fff;font-weight:700;font-size:.85rem;padding:.25rem .8rem;border-radius:999px;margin-bottom:.8rem}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;color:var(--verde-osc)}
+.lema{font-size:1.2rem;color:var(--terra);font-weight:700;margin:.6rem 0 1rem}
+.hero p{max-width:55ch;color:var(--gris)}
+.botones{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.btn{display:inline-block;padding:.8rem 1.4rem;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--verde);cursor:pointer;font-size:1rem;font-family:inherit;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primario{background:var(--verde);color:#fff}
+.btn.primario:hover{background:var(--verde-osc)}
+.btn.sec{background:transparent;color:var(--verde-osc)}
+.hero figure{background:#fff;border-radius:var(--radio);padding:1rem;box-shadow:var(--sombra)}
+@media(min-width:800px){.hero .contenedor{grid-template-columns:1.1fr .9fr}}
+
+/* Secciones */
+section{padding:3.2rem 0}
+section:nth-of-type(even){background:#fff}
+h2{font-size:clamp(1.6rem,4.5vw,2.3rem);color:var(--verde-osc);margin-bottom:.4rem}
+.sub{color:var(--gris);max-width:65ch;margin-bottom:1.8rem}
+h3{color:var(--verde-osc);font-size:1.15rem;margin-bottom:.4rem}
+.rejilla{display:grid;gap:1.2rem;grid-template-columns:1fr}
+@media(min-width:620px){.rejilla.c2,.rejilla.c3{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:980px){.rejilla.c3{grid-template-columns:repeat(3,1fr)}}
+.tarjeta{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);padding:1.3rem;box-shadow:var(--sombra);transition:transform .25s}
+.tarjeta:hover{transform:translateY(-4px)}
+.tarjeta .ico{font-size:1.9rem;margin-bottom:.3rem}
+section:nth-of-type(even) .tarjeta{background:var(--crema)}
+figure.img{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra)}
+figure.img svg{width:100%;height:auto;background:var(--verde-cla)}
+figcaption{padding:.7rem 1rem;font-size:.9rem;color:var(--gris)}
+.dato{background:var(--terra-cla);border-left:6px solid var(--terra);padding:1rem 1.2rem;border-radius:12px;margin-top:1.6rem}
+.dato strong{color:var(--terra)}
+ul.lista{padding-left:1.2rem}
+ul.lista li{margin:.25rem 0}
+
+/* Interactivos */
+.panel{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);padding:1.3rem;box-shadow:var(--sombra)}
+.filtros{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
+.chip{border:2px solid var(--verde);background:#fff;color:var(--verde-osc);padding:.4rem .9rem;border-radius:999px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.92rem}
+.chip[aria-pressed="true"]{background:var(--verde);color:#fff}
+input[type=search]{width:100%;padding:.75rem 1rem;border:2px solid var(--borde);border-radius:12px;font-size:1rem;font-family:inherit}
+.alimentos{display:grid;gap:.8rem;margin-top:1rem;grid-template-columns:1fr}
+@media(min-width:620px){.alimentos{grid-template-columns:repeat(2,1fr)}}
+.alim{border-radius:14px;padding:.9rem 1rem;border:2px solid}
+.alim b{display:block}
+.alim small{display:block;margin-top:.2rem;color:#374151}
+.alim.peligro{background:#fee2e2;border-color:#b91c1c}
+.alim.cuidado{background:#fef3c7;border-color:#b45309}
+.alim.ok{background:#dcfce7;border-color:#15803d}
+.estado{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.peligro .estado{color:#991b1b}.cuidado .estado{color:#92400e}.ok .estado{color:#166534}
+.vacio{margin-top:1rem;color:var(--gris)}
+.quiz h3{font-size:1.2rem;margin:.6rem 0}
+.opciones{display:grid;gap:.6rem;margin:1rem 0}
+.opcion{text-align:left;padding:.8rem 1rem;border:2px solid var(--borde);background:#fff;border-radius:12px;font-size:1rem;font-family:inherit;cursor:pointer}
+.opcion:hover:not(:disabled){border-color:var(--verde)}
+.opcion.bien{background:#dcfce7;border-color:#15803d}
+.opcion.mal{background:#fee2e2;border-color:#b91c1c}
+.barra-prog{height:8px;background:var(--borde);border-radius:99px;overflow:hidden}
+.barra-prog div{height:100%;background:var(--verde);width:0;transition:width .4s}
+.explica{margin-top:.6rem;padding:.8rem 1rem;background:var(--verde-cla);border-radius:12px}
+.resultado{text-align:center;padding:1rem}
+.resultado .nota{font-size:2.4rem;font-weight:800;color:var(--verde)}
+
+/* Fuentes */
+.fuente{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:1rem 1.2rem;margin-bottom:.9rem;box-shadow:var(--sombra)}
+.fuente h3{font-size:1.02rem}
+.fuente p{font-size:.93rem;color:var(--gris);word-break:break-word}
+footer{background:var(--verde-osc);color:#d1fae5;padding:2rem 0;text-align:center;font-size:.92rem}
+footer a{color:#fff}
+
+/* Animaciones */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.flota{animation:flota 3.5s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .flota{animation:none}
+  .tarjeta,.btn{transition:none}
+}
+</style>
+</head>
+<body>
+
+<a class="sr-only" href="#inicio">Saltar al contenido</a>
+
+<header>
+  <div class="contenedor barra">
+    <a class="marca" href="#inicio"><span aria-hidden="true">🐾</span> Huellitas al Día</a>
+    <button class="hamb" id="hamb" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
+    <nav aria-label="Menú principal">
+      <ul id="menu">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#cuidados">Cuidados diarios</a></li>
+        <li><a href="#salud">Salud y prevención</a></li>
+        <li><a href="#practica">Practica</a></li>
+        <li><a href="#fuentes">Fuentes</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ INICIO ============ -->
+<div class="hero" id="inicio">
+  <div class="contenedor">
+    <div class="reveal">
+      <span class="etiqueta">Manual de cuidados básicos para mascotas</span>
+      <h1>Huellitas al Día</h1>
+      <p class="lema">Cuidar con cariño es cuidar con conocimiento.</p>
+      <p>Tener una mascota es una alegría, pero también una responsabilidad. En este sitio encontrarás, explicado de forma sencilla, lo esencial para que tu perro o tu gato viva sano y feliz: qué comer, cómo mantener su higiene, cuándo ir al veterinario y qué dice la normativa de Ecuador sobre la tenencia responsable.</p>
+      <div class="botones">
+        <a class="btn primario" href="#cuidados">Empezar a leer</a>
+        <a class="btn sec" href="#practica">Probar el quiz</a>
+      </div>
+    </div>
+    <figure class="reveal">
+      <svg class="flota" viewBox="0 0 400 260" role="img" aria-labelledby="t1 d1">
+        <title id="t1">Un perro y un gato juntos</title>
+        <desc id="d1">Ilustración de la cara sonriente de un perro café y de un gato gris sentados uno junto al otro.</desc>
+        <rect width="400" height="260" rx="18" fill="#ccfbf1"/>
+        <circle cx="330" cy="50" r="26" fill="#fde68a"/>
+        <!-- Perro -->
+        <ellipse cx="108" cy="110" rx="26" ry="48" fill="#7c4a21" transform="rotate(14 108 110)"/>
+        <ellipse cx="212" cy="110" rx="26" ry="48" fill="#7c4a21" transform="rotate(-14 212 110)"/>
+        <circle cx="160" cy="130" r="64" fill="#d9a066"/>
+        <ellipse cx="160" cy="154" rx="34" ry="26" fill="#f6dfc0"/>
+        <circle cx="138" cy="118" r="8" fill="#1f2937"/><circle cx="182" cy="118" r="8" fill="#1f2937"/>
+        <ellipse cx="160" cy="141" rx="12" ry="8" fill="#1f2937"/>
+        <path d="M160 149v10M146 162q14 12 28 0" stroke="#1f2937" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M152 164q8 18 16 0z" fill="#f472b6"/>
+        <!-- Gato -->
+        <path d="M262 98l10-48 34 26zM356 98l-10-48-34 26z" fill="#6b7280"/>
+        <circle cx="309" cy="140" r="52" fill="#9ca3af"/>
+        <ellipse cx="292" cy="132" rx="7" ry="9" fill="#1f2937"/><ellipse cx="326" cy="132" rx="7" ry="9" fill="#1f2937"/>
+        <path d="M303 148l6 6 6-6z" fill="#f472b6"/>
+        <path d="M309 154v6M298 164q11 8 22 0" stroke="#1f2937" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M266 150l-30-6M266 158l-30 6M352 150l30-6M352 158l30 6" stroke="#374151" stroke-width="2.5" stroke-linecap="round"/>
+        <text x="200" y="244" text-anchor="middle" font-size="18" font-family="sans-serif" fill="#0b4f4a" font-weight="700">¡Amigos para toda la vida!</text>
+      </svg>
+      <figcaption>Imagen 1. Ilustración original de un perro y un gato, los compañeros más comunes en los hogares.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section aria-labelledby="resumen">
+  <div class="contenedor">
+    <h2 id="resumen" class="reveal">Resumen: lo esencial en 4 ideas</h2>
+    <p class="sub reveal">Antes de entrar en detalle, estas son las cuatro bases del cuidado de cualquier mascota.</p>
+    <div class="rejilla c2">
+      <article class="tarjeta reveal"><div class="ico" aria-hidden="true">🍽️</div><h3>Alimentación y agua</h3><p>Comida adecuada a su especie y edad, en la cantidad correcta, y agua limpia siempre disponible.</p></article>
+      <article class="tarjeta reveal"><div class="ico" aria-hidden="true">🏠</div><h3>Hogar seguro y cariño</h3><p>Un lugar cómodo, limpio y protegido, además de ejercicio, juego y tiempo de compañía.</p></article>
+      <article class="tarjeta reveal"><div class="ico" aria-hidden="true">💉</div><h3>Prevención de enfermedades</h3><p>Visitas al veterinario, vacunas, desparasitación y control de pulgas y garrapatas.</p></article>
+      <article class="tarjeta reveal"><div class="ico" aria-hidden="true">📋</div><h3>Tenencia responsable</h3><p>Identificar a tu mascota, vacunarla contra la rabia y respetar a los demás y al ambiente.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECCIÓN 1 ============ -->
+<section id="cuidados" aria-labelledby="t-cuidados">
+  <div class="contenedor">
+    <h2 id="t-cuidados" class="reveal">Cuidados diarios</h2>
+    <p class="sub reveal">Los hábitos de cada día son los que más influyen en la salud y el ánimo de tu mascota.</p>
+
+    <div class="rejilla c2" style="align-items:start">
+      <figure class="img reveal">
+        <svg viewBox="0 0 400 240" role="img" aria-labelledby="t2 d2">
+          <title id="t2">Plato de comida y plato de agua</title>
+          <desc id="d2">Dos platos sobre el piso: uno con croquetas y otro con agua limpia.</desc>
+          <rect width="400" height="240" fill="#ccfbf1"/>
+          <rect y="190" width="400" height="50" fill="#fde68a"/>
+          <path d="M40 160h140l-14 36q-4 10-14 10H68q-10 0-14-10z" fill="#c2410c"/>
+          <ellipse cx="110" cy="160" rx="72" ry="12" fill="#9a3412"/>
+          <g fill="#7c4a21"><circle cx="75" cy="150" r="10"/><circle cx="100" cy="142" r="10"/><circle cx="126" cy="147" r="10"/><circle cx="148" cy="152" r="9"/><circle cx="90" cy="156" r="9"/><circle cx="118" cy="158" r="9"/></g>
+          <path d="M220 160h140l-14 36q-4 10-14 10h-84q-10 0-14-10z" fill="#0f766e"/>
+          <ellipse cx="290" cy="160" rx="72" ry="12" fill="#0b4f4a"/>
+          <ellipse cx="290" cy="161" rx="60" ry="8" fill="#38bdf8"/>
+          <path d="M270 158q10-5 20 0t20 0" stroke="#e0f2fe" stroke-width="2.5" fill="none"/>
+          <text x="110" y="40" text-anchor="middle" font-size="16" font-family="sans-serif" fill="#0b4f4a" font-weight="700">Comida adecuada</text>
+          <text x="290" y="40" text-anchor="middle" font-size="16" font-family="sans-serif" fill="#0b4f4a" font-weight="700">Agua limpia</text>
+        </svg>
+        <figcaption>Imagen 2. Ilustración original: una mascota necesita alimento apropiado y agua fresca todos los días.</figcaption>
+      </figure>
+      <div class="reveal">
+        <h3>1. Alimentación</h3>
+        <p>Cada especie tiene necesidades distintas. A un cachorro o gatito se le da comida formulada para su edad; a un adulto, comida de adulto, siguiendo las cantidades que indica el fabricante para no caer en la obesidad, un problema muy común. Los cambios de alimento deben hacerse poco a poco, mezclando el nuevo con el anterior durante varios días.</p>
+        <h3 style="margin-top:1rem">2. Agua</h3>
+        <p>El recipiente debe lavarse a diario y el agua cambiarse con frecuencia. En días calurosos, como es habitual en la Costa ecuatoriana, conviene revisar que nunca se quede vacío y que esté a la sombra.</p>
+      </div>
+    </div>
+
+    <div class="rejilla c3" style="margin-top:1.6rem">
+      <article class="tarjeta reveal"><div class="ico" aria-hidden="true">🛁</div><h3>Higiene y cepillado</h3><p>Cepillar el pelo ayuda a quitar suciedad y a reducir la muda. La mayoría de los perros no necesita baño más que unas pocas veces al año, siempre con productos para animales y evitando mojar ojos y oídos. También hay que cuidar uñas y dientes.</p></article>
+      <article class="tarjeta reveal"><div class="ico" aria-hidden="true">🎾</div><h3>Ejercicio y juego</h3><p>Los perros necesitan paseos diarios cuya duración depende de su edad, raza y salud. Los gatos necesitan juguetes, un rascador y espacios para trepar y esconderse. El juego previene el aburrimiento y los problemas de conducta.</p></article>
+      <article class="tarjeta reveal"><div class="ico" aria-hidden="true">🏠</div><h3>Un hogar seguro</h3><p>Cama cómoda, sombra, lugar para descansar y, en el caso de los gatos, una caja de arena limpia. Hay que guardar productos de limpieza, medicinas y plantas que puedan ser tóxicas fuera de su alcance.</p></article>
+    </div>
+
+    <div class="rejilla c2" style="margin-top:1.6rem;align-items:start">
+      <figure class="img reveal">
+        <svg viewBox="0 0 400 240" role="img" aria-labelledby="t3 d3">
+          <title id="t3">Casa segura con una huella</title>
+          <desc id="d3">Una casita con techo rojo, una huella de mascota en la puerta, un corazón y una cama dentro.</desc>
+          <rect width="400" height="240" fill="#ccfbf1"/>
+          <rect y="200" width="400" height="40" fill="#bbf7d0"/>
+          <rect x="110" y="100" width="180" height="100" fill="#fff7ed" stroke="#c2410c" stroke-width="4"/>
+          <path d="M92 104L200 30l108 74z" fill="#c2410c"/>
+          <rect x="170" y="140" width="60" height="60" rx="30 30 0 0" fill="#7c4a21"/>
+          <g fill="#fff7ed"><ellipse cx="200" cy="178" rx="9" ry="8"/><circle cx="188" cy="164" r="4"/><circle cx="197" cy="159" r="4"/><circle cx="207" cy="159" r="4"/><circle cx="215" cy="164" r="4"/></g>
+          <path d="M200 88c-6-10-22-4-14 8l14 14 14-14c8-12-8-18-14-8z" fill="#fff" transform="translate(0 -4)"/>
+          <rect x="302" y="170" width="70" height="30" rx="14" fill="#f59e0b"/>
+          <rect x="310" y="160" width="54" height="22" rx="11" fill="#fbbf24"/>
+        </svg>
+        <figcaption>Imagen 3. Ilustración original: un hogar cómodo y protegido es parte del bienestar de la mascota.</figcaption>
+      </figure>
+      <div class="reveal">
+        <h3>Identificación y tenencia responsable</h3>
+        <p>Una mascota con collar y placa con datos de contacto tiene muchas más posibilidades de volver a casa si se pierde. En Ecuador, además, el reglamento de tenencia y manejo responsable de perros establece que su dueño debe vacunarlo contra la rabia, darle alimentación sana e identificarlo.</p>
+        <ul class="lista" style="margin-top:.6rem">
+          <li>Recoger siempre las heces en la calle y en los parques.</li>
+          <li>Pasear con correa a los perros en la vía pública.</li>
+          <li>Esterilizar ayuda a evitar camadas no deseadas y abandono.</li>
+          <li>Adoptar es una buena opción: hay muchos animales que buscan un hogar.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="dato reveal"><strong>Dato útil:</strong> los alimentos de las personas no siempre son seguros para los animales. En la sección «Practica» puedes consultar una lista rápida de comidas peligrosas.</div>
+  </div>
+</section>
+
+<!-- ============ SECCIÓN 2 ============ -->
+<section id="salud" aria-labelledby="t-salud">
+  <div class="contenedor">
+    <h2 id="t-salud" class="reveal">Salud y prevención</h2>
+    <p class="sub reveal">Prevenir siempre es más fácil, más barato y menos doloroso que curar.</p>
+
+    <div class="rejilla c2" style="align-items:start">
+      <div class="reveal">
+        <h3>Visitas al veterinario</h3>
+        <p>Una revisión al año como mínimo permite detectar problemas a tiempo; los cachorros, gatitos y animales mayores o con enfermedades suelen necesitar controles más seguidos. Allí también se programan las vacunas, la desparasitación y la prevención de pulgas y garrapatas.</p>
+        <h3 style="margin-top:1rem">Vacunación antirrábica en Ecuador</h3>
+        <p>La rabia es una enfermedad vírica que ataca el sistema nervioso y casi siempre es mortal cuando aparecen los síntomas, pero se previene con la vacuna. El Ministerio de Salud Pública realiza cada año una campaña nacional de vacunación para perros y gatos. La de 2026 se desarrolló del 1 de octubre al 25 de noviembre, sin costo, bajo el lema «Vacunarlo es amarlo». Si la campaña ya terminó, pregunta en tu centro de salud o con tu veterinario cómo vacunar a tu mascota.</p>
+      </div>
+      <figure class="img reveal">
+        <svg viewBox="0 0 400 240" role="img" aria-labelledby="t4 d4">
+          <title id="t4">Escudo con corazón y jeringa</title>
+          <desc id="d4">Un escudo verde con un corazón blanco y, a su lado, una jeringa y una huella: símbolo de la vacunación.</desc>
+          <rect width="400" height="240" fill="#ccfbf1"/>
+          <path d="M130 40h140v80c0 40-30 64-70 80-40-16-70-40-70-80z" fill="#0f766e" stroke="#0b4f4a" stroke-width="5"/>
+          <path d="M200 150c-12-16-36-6-24 14l24 22 24-22c12-20-12-30-24-14z" fill="#fff" transform="translate(0 -40)"/>
+          <g transform="rotate(-35 320 120)">
+            <rect x="280" y="108" width="80" height="22" rx="4" fill="#fff" stroke="#374151" stroke-width="3"/>
+            <rect x="286" y="113" width="40" height="12" fill="#c2410c"/>
+            <rect x="360" y="115" width="26" height="8" fill="#9ca3af"/>
+            <rect x="268" y="102" width="12" height="34" rx="3" fill="#374151"/>
+            <rect x="256" y="115" width="14" height="8" fill="#374151"/>
+          </g>
+          <g fill="#c2410c"><ellipse cx="72" cy="176" rx="14" ry="12"/><circle cx="54" cy="156" r="6"/><circle cx="68" cy="150" r="6"/><circle cx="84" cy="150" r="6"/><circle cx="96" cy="158" r="6"/></g>
+        </svg>
+        <figcaption>Imagen 4. Ilustración original: la vacunación protege a la mascota, a la familia y a la comunidad.</figcaption>
+      </figure>
+    </div>
+
+    <div class="rejilla c3" style="margin-top:1.6rem">
+      <article class="tarjeta reveal"><div class="ico" aria-hidden="true">🪱</div><h3>Parásitos</h3><p>Los cachorros deben ser desparasitados por un veterinario. Las pulgas y garrapatas se previenen con productos recomendados por el profesional, nunca con remedios caseros improvisados.</p></article>
+      <article class="tarjeta reveal"><div class="ico" aria-hidden="true">⚠️</div><h3>Señales de alerta</h3><p>Vómitos o diarrea que duran más de dos días, decaimiento, falta de apetito, cambios al orinar, cojera o respiración difícil: es momento de consultar al veterinario.</p></article>
+      <article class="tarjeta reveal"><div class="ico" aria-hidden="true">☠️</div><h3>Intoxicaciones</h3><p>Si crees que tu mascota comió algo tóxico, anota qué y cuánto fue, y llama de inmediato a tu veterinario. No esperes a que aparezcan los síntomas.</p></article>
+    </div>
+
+    <h3 class="reveal" style="margin-top:2rem">Curiosidades</h3>
+    <ul class="lista reveal">
+      <li>Los perros viven, en promedio, entre 8 y 16 años según su tamaño, genética y cuidados.</li>
+      <li>Los gatos pueden tener crías hasta tres veces por año, por eso la esterilización es tan importante.</li>
+      <li>Ecuador no registra casos de rabia en perros y gatos desde 2006, ni en personas desde 2011, gracias a las campañas de vacunación.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ PRACTICA (INTERACTIVO) ============ -->
+<section id="practica" aria-labelledby="t-practica">
+  <div class="contenedor">
+    <h2 id="t-practica" class="reveal">Practica lo aprendido</h2>
+    <p class="sub reveal">Dos herramientas interactivas: un buscador de alimentos y un quiz de cinco preguntas.</p>
+
+    <div class="panel reveal">
+      <h3>¿Puede comerlo mi mascota?</h3>
+      <p>Busca un alimento o filtra por nivel de riesgo. Es una guía general para perros y gatos; ante cualquier duda, consulta con tu veterinario.</p>
+      <label class="sr-only" for="buscar">Buscar alimento</label>
+      <input type="search" id="buscar" placeholder="Escribe un alimento, por ejemplo: chocolate">
+      <div class="filtros" role="group" aria-label="Filtrar por nivel de riesgo">
+        <button class="chip" data-f="todos" aria-pressed="true">Todos</button>
+        <button class="chip" data-f="peligro" aria-pressed="false">🔴 Peligroso</button>
+        <button class="chip" data-f="cuidado" aria-pressed="false">🟠 Con cuidado</button>
+        <button class="chip" data-f="ok" aria-pressed="false">🟢 Más seguro</button>
+      </div>
+      <div class="alimentos" id="listaAlim" aria-live="polite"></div>
+      <p class="vacio" id="vacio" hidden>No encontramos ese alimento. Ante la duda, no se lo des y consulta al veterinario.</p>
+    </div>
+
+    <div class="panel quiz reveal" style="margin-top:1.4rem" id="quiz">
+      <h3>Quiz: ¿cuánto sabes de cuidado de mascotas?</h3>
+      <div class="barra-prog" aria-hidden="true"><div id="prog"></div></div>
+      <div id="quizCuerpo"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FUENTES ============ -->
+<section id="fuentes" aria-labelledby="t-fuentes">
+  <div class="contenedor">
+    <h2 id="t-fuentes" class="reveal">Fuentes consultadas</h2>
+    <p class="sub reveal">La información fue leída, resumida y redactada con palabras propias a partir de estas fuentes. Todas fueron consultadas el 18 de diciembre de 2026. «s. f.» significa que la página no indica fecha de publicación. Las ilustraciones del sitio son originales y no requieren licencia de terceros.</p>
+
+    <article class="fuente reveal"><h3>1. Ecuador inicia campaña de vacunación antirrábica: el Gobierno Nacional invierte más de USD 710.000 en 2,6 millones de dosis</h3><p>Ministerio de Salud Pública del Ecuador · 26 de septiembre de 2026 · <a href="https://www.salud.gob.ec/ecuador-inicia-campana-de-vacunacion-antirrabica-el-gobierno-nacional-invierte-mas-de-usd-710-000-en-26-millones-de-dosis/" target="_blank" rel="noopener">salud.gob.ec</a></p></article>
+    <article class="fuente reveal"><h3>2. Jornada de vacunación antirrábica arrancó este 27 de septiembre</h3><p>Ministerio de Salud Pública del Ecuador · 27 de septiembre de 2022 · <a href="https://www.salud.gob.ec/jornada-de-vacunacion-antirrabica-arranco-este-27-de-septiembre/" target="_blank" rel="noopener">salud.gob.ec</a></p></article>
+    <article class="fuente reveal"><h3>3. Reglamento de tenencia y manejo responsable de perros (Acuerdo Ministerial 116, Registro Oficial 532)</h3><p>Ministerio de Salud Pública del Ecuador · 19 de febrero de 2009 · <a href="https://drupal8.animallaw.info/sites/default/files/Regulation%20for%20the%20Responsible%20ownership%20of%20Dogs-%20Ecuador-%20Spanish%20version.pdf" target="_blank" rel="noopener">animallaw.info (texto del reglamento)</a></p></article>
+    <article class="fuente reveal"><h3>4. General Dog Care</h3><p>ASPCA (Sociedad Americana para la Prevención de la Crueldad contra los Animales) · s. f. · <a href="https://www.aspca.org/pet-care/dog-care/general-dog-care" target="_blank" rel="noopener">aspca.org</a></p></article>
+    <article class="fuente reveal"><h3>5. General Cat Care</h3><p>ASPCA · s. f. · <a href="https://www.aspca.org/pet-care/cat-care/general-cat-care" target="_blank" rel="noopener">aspca.org</a></p></article>
+    <article class="fuente reveal"><h3>6. People Foods to Avoid Feeding Your Pets</h3><p>ASPCA, Centro de Control de Envenenamiento Animal · s. f. · <a href="https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets" target="_blank" rel="noopener">aspca.org</a></p></article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="contenedor">
+    <p>🐾 <strong>Huellitas al Día</strong> · Proyecto educativo informativo sobre cuidados básicos para mascotas.</p>
+    <p>Esta página es solo informativa y no reemplaza la consulta con un médico veterinario.</p>
+    <p><a href="#inicio">Volver arriba ↑</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Menú hamburguesa ---------- */
+  var hamb = document.getElementById("hamb");
+  var menu = document.getElementById("menu");
+  hamb.addEventListener("click", function(){
+    var abierto = menu.classList.toggle("abierto");
+    hamb.setAttribute("aria-expanded", abierto);
+    hamb.textContent = abierto ? "✕" : "☰";
+    hamb.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+  });
+  menu.addEventListener("click", function(e){
+    if(e.target.tagName === "A"){
+      menu.classList.remove("abierto");
+      hamb.setAttribute("aria-expanded","false");
+      hamb.textContent = "☰";
+    }
+  });
+
+  /* ---------- Enlace activo según la sección visible ---------- */
+  var enlaces = Array.prototype.slice.call(menu.querySelectorAll("a"));
+  var ids = enlaces.map(function(a){ return a.getAttribute("href").slice(1); });
+  function marcarActivo(){
+    var pos = window.scrollY + 120, actual = ids[0];
+    ids.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.offsetTop <= pos){ actual = id; }
+    });
+    enlaces.forEach(function(a){
+      a.classList.toggle("activo", a.getAttribute("href") === "#" + actual);
+    });
+  }
+  window.addEventListener("scroll", marcarActivo, {passive:true});
+  marcarActivo();
+
+  /* ---------- Animaciones al aparecer ---------- */
+  var reveals = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){
+    var obs = new IntersectionObserver(function(entradas){
+      entradas.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add("visible"); obs.unobserve(en.target); }
+      });
+    }, {threshold:0.12});
+    reveals.forEach(function(el){ obs.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add("visible"); });
+  }
+
+  /* ---------- Buscador de alimentos ---------- */
+  var alimentos = [
+    {n:"Chocolate", r:"peligro", t:"Contiene teobromina y cafeína, tóxicas para perros y gatos."},
+    {n:"Uvas y pasas", r:"peligro", t:"Pueden causar daño en los riñones. Lo mejor es no dárselas."},
+    {n:"Xilitol (gomas de mascar, caramelos)", r:"peligro", t:"Este edulcorante es muy peligroso, sobre todo para los perros."},
+    {n:"Cebolla, ajo y cebollín", r:"peligro", t:"Pueden dañar los glóbulos rojos."},
+    {n:"Alcohol", r:"peligro", t:"Bajo ninguna circunstancia debe dársele a una mascota."},
+    {n:"Nueces de macadamia", r:"peligro", t:"Pueden causar vómitos, debilidad y temblores en perros."},
+    {n:"Masa cruda con levadura", r:"peligro", t:"Se expande en el estómago y fermenta, causando graves problemas."},
+    {n:"Café y bebidas con cafeína", r:"peligro", t:"La cafeína es tóxica para las mascotas."},
+    {n:"Sal y snacks salados", r:"cuidado", t:"En exceso causan sed, vómitos y, en casos graves, intoxicación por sodio."},
+    {n:"Leche y lácteos", r:"cuidado", t:"Muchas mascotas no digieren bien la lactosa y les da diarrea."},
+    {n:"Huesos", r:"cuidado", t:"Pueden astillarse y dañar el sistema digestivo. Consulta al veterinario antes."},
+    {n:"Aguacate", r:"cuidado", t:"Puede dar malestar estomacal y la semilla es un riesgo de atragantamiento."},
+    {n:"Manzana (sin semillas ni corazón)", r:"ok", t:"En trozos pequeños y con moderación, como premio ocasional."},
+    {n:"Zanahoria", r:"ok", t:"Un premio crujiente y ligero, en trozos adecuados al tamaño de la mascota."},
+    {n:"Pollo cocido sin sal ni huesos", r:"ok", t:"Ocasionalmente y sin condimentos. No reemplaza su alimento balanceado."}
+  ];
+  var etiquetas = {peligro:"Peligroso", cuidado:"Con cuidado", ok:"Más seguro (con moderación)"};
+  var filtro = "todos";
+  var lista = document.getElementById("listaAlim");
+  var vacio = document.getElementById("vacio");
+  var buscar = document.getElementById("buscar");
+
+  function normalizar(s){ return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+
+  function pintar(){
+    var q = normalizar(buscar.value.trim());
+    lista.innerHTML = "";
+    var n = 0;
+    alimentos.forEach(function(a){
+      if(filtro !== "todos" && a.r !== filtro) return;
+      if(q && normalizar(a.n + " " + a.t).indexOf(q) === -1) return;
+      var d = document.createElement("div");
+      d.className = "alim " + a.r;
+      var estado = document.createElement("span");
+      estado.className = "estado"; estado.textContent = etiquetas[a.r];
+      var b = document.createElement("b"); b.textContent = a.n;
+      var s = document.createElement("small"); s.textContent = a.t;
+      d.appendChild(estado); d.appendChild(b); d.appendChild(s);
+      lista.appendChild(d); n++;
+    });
+    vacio.hidden = n !== 0;
+  }
+  buscar.addEventListener("input", pintar);
+  document.querySelectorAll(".chip").forEach(function(c){
+    c.addEventListener("click", function(){
+      filtro = c.getAttribute("data-f");
+      document.querySelectorAll(".chip").forEach(function(o){ o.setAttribute("aria-pressed", o === c); });
+      pintar();
+    });
+  });
+  pintar();
+
+  /* ---------- Quiz ---------- */
+  var preguntas = [
+    {q:"¿Cuál de estos alimentos es peligroso para perros y gatos?",
+     o:["Agua fresca","Chocolate","Su alimento balanceado"], c:1,
+     e:"El chocolate contiene sustancias tóxicas para las mascotas."},
+    {q:"¿Cada cuánto, como mínimo, conviene llevar a un gato adulto sano al veterinario?",
+     o:["Solo cuando se enferma","Cada cinco años","Al menos una vez al año"], c:2,
+     e:"Una revisión anual permite detectar problemas a tiempo."},
+    {q:"En las campañas del Ministerio de Salud Pública, la vacuna antirrábica para perros y gatos es…",
+     o:["Gratuita","Solo para razas puras","Obligatoria únicamente para gatos"], c:0,
+     e:"Las campañas nacionales ofrecen la vacuna sin costo en los centros de salud públicos y brigadas."},
+    {q:"Según el reglamento ecuatoriano de tenencia responsable, quien tiene un perro debe…",
+     o:["Vacunarlo contra la rabia e identificarlo","Dejarlo libre en la calle","Bañarlo todos los días"], c:0,
+     e:"La vacunación antirrábica y la identificación son obligaciones del propietario."},
+    {q:"Si tu mascota comió algo que podría ser tóxico, lo mejor es…",
+     o:["Esperar a ver si mejora","Llamar de inmediato al veterinario","Darle leche"], c:1,
+     e:"Cuanto antes reciba atención, mayores son las posibilidades de una buena recuperación."}
+  ];
+  var cuerpo = document.getElementById("quizCuerpo");
+  var prog = document.getElementById("prog");
+  var idx = 0, puntos = 0;
+
+  function mostrar(){
+    cuerpo.innerHTML = "";
+    prog.style.width = (idx / preguntas.length * 100) + "%";
+    if(idx >= preguntas.length){ return final(); }
+    var p = preguntas[idx];
+    var info = document.createElement("p");
+    info.textContent = "Pregunta " + (idx + 1) + " de " + preguntas.length;
+    var h = document.createElement("h3"); h.textContent = p.q;
+    var cont = document.createElement("div"); cont.className = "opciones";
+    var expl = document.createElement("div"); expl.setAttribute("aria-live","polite");
+    var botones = [];
+    p.o.forEach(function(txt, i){
+      var b = document.createElement("button");
+      b.className = "opcion"; b.textContent = txt; b.type = "button";
+      b.addEventListener("click", function(){
+        botones.forEach(function(x){ x.disabled = true; });
+        if(i === p.c){ b.classList.add("bien"); puntos++; }
+        else { b.classList.add("mal"); botones[p.c].classList.add("bien"); }
+        expl.innerHTML = "";
+        var e = document.createElement("div"); e.className = "explica";
+        e.textContent = (i === p.c ? "¡Correcto! " : "No exactamente. ") + p.e;
+        var sig = document.createElement("button");
+        sig.className = "btn primario"; sig.type = "button"; sig.style.marginTop = ".8rem";
+        sig.textContent = idx === preguntas.length - 1 ? "Ver resultado" : "Siguiente";
+        sig.addEventListener("click", function(){ idx++; mostrar(); });
+        e.appendChild(document.createElement("br")); e.appendChild(sig);
+        expl.appendChild(e); sig.focus();
+      });
+      botones.push(b); cont.appendChild(b);
+    });
+    cuerpo.appendChild(info); cuerpo.appendChild(h); cuerpo.appendChild(cont); cuerpo.appendChild(expl);
+  }
+
+  function final(){
+    var msg = puntos === preguntas.length ? "¡Excelente! Eres un experto en cuidado de mascotas."
+            : puntos >= 3 ? "¡Muy bien! Repasa las secciones para mejorar aún más."
+            : "Sigue aprendiendo: relee las secciones y vuelve a intentarlo.";
+    var d = document.createElement("div"); d.className = "resultado";
+    var n = document.createElement("div"); n.className = "nota"; n.textContent = puntos + " / " + preguntas.length;
+    var m = document.createElement("p"); m.textContent = msg;
+    var r = document.createElement("button"); r.className = "btn primario"; r.type = "button"; r.textContent = "Repetir quiz";
+    r.addEventListener("click", function(){ idx = 0; puntos = 0; mostrar(); });
+    d.appendChild(n); d.appendChild(m); d.appendChild(r);
+    cuerpo.appendChild(d);
+  }
+  mostrar();
+})();
+</script>
+</body>
+</html>
